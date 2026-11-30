@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Crush! 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Nunito:wght@400;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            pink: '#ff758c',
+                            softPink: '#ff7eb3',
+                            purple: '#7b2cbf',
+                            dark: '#0f172a',
+                            codeBg: '#1e1e2e'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        code: ['Fira Code', 'monospace'],
+                        handwriting: ['Dancing Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Floating particles CSS background */
+        .bg-grid {
+            background-size: 30px 30px;
+            background-image: radial-gradient(circle, rgba(255, 117, 140, 0.15) 1px, transparent 1px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff758c;
+            border-radius: 4px;
+        }
+
+        /* Flame animation for candles */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
+            50% { transform: scale(1.15) rotate(2deg); opacity: 1; filter: drop-shadow(0 0 10px #ffbd59); }
+        }
+        .flame-anim {
+            animation: flicker 0.6s infinite alternate ease-in-out;
+        }
+
+        /* Pulse glow animation */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 117, 140, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(255, 117, 140, 0.8); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        /* Envelope transition */
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Floating animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .floating {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-pink-500 selection:text-white min-h-screen overflow-x-hidden relative">
+
+    <!-- Dynamic Canvas FX (Confetti & Background Stars) -->
+    <canvas id="bgCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 w-full z-40 bg-slate-900/80 backdrop-blur-md border-b border-pink-500/20 px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-2 font-code text-pink-400 font-bold text-sm sm:text-base">
+            <i class="fa-solid fa-code text-pink-500"></i>
+            <span>DevFresh.hbday()</span>
+        </div>
+        <div class="flex items-center space-x-3">
+            <!-- Audio Toggle Button -->
+            <button id="soundToggleBtn" onclick="toggleAudio()" class="px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-pink-400 border border-pink-500/30 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                <i id="soundIcon" class="fa-solid fa-volume-xmark"></i>
+                <span id="soundText" class="hidden sm:inline">Âm thanh: Off</span>
+            </button>
+            <a href="#games" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs sm:text-sm font-bold shadow-lg hover:opacity-90 transition">
+                <i class="fa-solid fa-gamepad mr-1"></i> Mini Games
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 pt-20 px-4 max-w-5xl mx-auto space-y-20 pb-24">
+
+        <!-- ================= SECTION 1: HERO & INTRO ================= -->
+        <section class="min-h-[85vh] flex flex-col justify-center items-center text-center relative py-10">
+            <!-- Floating Tech Badges -->
+            <div class="absolute -top-4 left-5 opacity-30 text-pink-400 font-code text-xs floating">git commit -m "Happy Birthday!"</div>
+            <div class="absolute top-1/4 right-5 opacity-30 text-purple-400 font-code text-xs floating" style="animation-delay: 1.5s;">Status: 200 OK (Love You)</div>
+            
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-xs sm:text-sm mb-6 animate-pulse">
+                <i class="fa-solid fa-sparkles"></i>
+                <span>Chuyện hôm qua mới kể - Muộn 1 chút nhưng đong đầy tình yêu!</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-pink-400 via-rose-300 to-purple-400">
+                Happy Birthday, <br class="sm:hidden"/><span id="crushName" class="underline decoration-pink-500 decoration-wavy">Crush Của Tôi</span>! 🎂
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 font-light">
+                Hôm qua là sinh nhật cậu, tớ là một Dev Fresher nên xin phép tặng cậu một "hệ thống" chứa đầy tim và những bất ngờ nhỏ do tớ tự code nhé! ✨
+            </p>
+
+            <!-- Interactive Birthday Cake -->
+            <div class="my-6 relative group cursor-pointer" onclick="toggleCandles()">
+                <div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 border border-pink-500/40 px-3 py-1 rounded-full text-xs text-pink-300 shadow-md group-hover:scale-105 transition">
+                    <span id="cakeInstruction">💡 Click vào bánh để <span class="text-pink-400 font-bold">Thắp / Thổi Nến</span> nè!</span>
+                </div>
+                
+                <!-- Cake SVG Graphic -->
+                <div class="w-48 h-48 sm:w-56 sm:h-56 mx-auto relative flex flex-col justify-end items-center drop-shadow-[0_10px_25px_rgba(255,117,140,0.3)]">
+                    <!-- Flames -->
+                    <div id="flamesContainer" class="flex gap-6 mb-1 z-10">
+                        <div class="flame flame-anim w-4 h-7 bg-gradient-to-t from-orange-500 via-yellow-300 to-white rounded-full"></div>
+                        <div class="flame flame-anim w-4 h-7 bg-gradient-to-t from-orange-500 via-yellow-300 to-white rounded-full" style="animation-delay: 0.2s;"></div>
+                        <div class="flame flame-anim w-4 h-7 bg-gradient-to-t from-orange-500 via-yellow-300 to-white rounded-full" style="animation-delay: 0.4s;"></div>
+                    </div>
+                    <!-- Candles -->
+                    <div class="flex gap-5 mb-0.5 z-10">
+                        <div class="w-3 h-10 bg-gradient-to-b from-pink-300 to-pink-500 rounded-t-sm border-t border-white/50"></div>
+                        <div class="w-3 h-10 bg-gradient-to-b from-purple-300 to-purple-500 rounded-t-sm border-t border-white/50"></div>
+                        <div class="w-3 h-10 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-t-sm border-t border-white/50"></div>
+                    </div>
+                    <!-- Cake Tier 2 (Top) -->
+                    <div class="w-36 h-12 bg-gradient-to-r from-pink-400 via-rose-300 to-pink-400 rounded-t-xl relative border-b-4 border-pink-500/40 flex justify-around items-center px-2">
+                        <div class="w-3 h-3 rounded-full bg-white/70"></div>
+                        <div class="w-3 h-3 rounded-full bg-white/70"></div>
+                        <div class="w-3 h-3 rounded-full bg-white/70"></div>
+                        <div class="w-3 h-3 rounded-full bg-white/70"></div>
+                    </div>
+                    <!-- Cake Tier 1 (Bottom) -->
+                    <div class="w-48 h-16 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 rounded-t-2xl relative shadow-2xl flex items-center justify-center">
+                        <span class="text-xs font-code font-bold tracking-widest text-pink-200">HAPPY BIRTHDAY</span>
+                    </div>
+                    <!-- Cake Stand Base -->
+                    <div class="w-56 h-4 bg-slate-700 rounded-full border-t border-slate-500"></div>
+                </div>
+            </div>
+
+            <!-- Code Editor Snippet Card -->
+            <div class="w-full max-w-xl bg-brand-codeBg rounded-xl border border-slate-700/80 shadow-2xl overflow-hidden text-left text-xs sm:text-sm font-code mt-8 pulse-glow">
+                <div class="bg-slate-900/90 px-4 py-2 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                    </div>
+                    <span class="text-slate-400 text-xs">birthdayConfig.js</span>
+                    <i class="fa-solid fa-heart text-pink-500"></i>
+                </div>
+                <div class="p-4 space-y-1 text-slate-300 overflow-x-auto">
+                    <p><span class="text-purple-400">const</span> <span class="text-yellow-300">crush</span> = {</p>
+                    <p class="pl-4"><span class="text-pink-400">name</span>: <span class="text-emerald-300">'Cậu Bạn Đáng Yêu'</span>,</p>
+                    <p class="pl-4"><span class="text-pink-400">status</span>: <span class="text-emerald-300">'Xinh đẹp + Đáng yêu x100'</span>,</p>
+                    <p class="pl-4"><span class="text-pink-400">birthday</span>: <span class="text-emerald-300">'Hôm qua (nhưng chúc cả năm)'</span></p>
+                    <p>};</p>
+                    <br>
+                    <p><span class="text-purple-400">while</span> (crush.<span class="text-yellow-300">isAwesome</span>) {</p>
+                    <p class="pl-4 text-emerald-400">// Fresher Dev hứa sẽ luôn lắng nghe & code cho cậu mọi thứ</p>
+                    <p class="pl-4"><span class="text-blue-400">sendLoveAndWishes</span>(crush);</p>
+                    <p class="pl-4"><span class="text-purple-400">break</span>; <span class="text-slate-500">// Vòng lặp vô tận thực ra không break được đâu!</span></p>
+                    <p>}</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 2: INTERACTIVE MINI GAMES ================= -->
+        <section id="games" class="space-y-12 pt-8">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400">
+                    🎮 Arcade Mini Games
+                </h2>
+                <p class="text-slate-400 text-sm">Chơi game giải trí để nhận những thông điệp bí mật từ tớ nhé!</p>
+            </div>
+
+            <!-- GAME 1: CATCH THE HEARTS -->
+            <div class="bg-slate-900/90 border border-pink-500/20 rounded-2xl p-4 sm:p-6 shadow-xl backdrop-blur-sm">
+                <div class="flex flex-col sm:flex-row justify-between items-center mb-4 gap-2">
+                    <div>
+                        <h3 class="text-lg font-bold text-pink-300 flex items-center gap-2">
+                            <i class="fa-solid fa-basket-shopping"></i> Game 1: Hứng Tim & Lời Chúc
+                        </h3>
+                        <p class="text-xs text-slate-400">Dùng phím mũi tên [←] [→] hoặc Kéo/Chạm trên màn hình để di chuyển giỏ hứng trái tim!</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-code text-yellow-400 bg-slate-800 px-3 py-1 rounded-full border border-slate-700">
+                            Điểm: <span id="catchScore">0</span> / 10
+                        </span>
+                        <button onclick="startCatchGame()" class="px-4 py-1.5 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-xs font-bold transition shadow">
+                            Bắt đầu chơi
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950 flex justify-center items-center">
+                    <canvas id="catchCanvas" width="600" height="320" class="w-full max-w-full touch-none"></canvas>
+                    
+                    <!-- Overlay Start/Win screen -->
+                    <div id="catchOverlay" class="absolute inset-0 bg-slate-950/80 flex flex-col justify-center items-center p-4 text-center">
+                        <i class="fa-solid fa-heart-circle-bolt text-5xl text-pink-500 mb-3 animate-bounce"></i>
+                        <h4 class="text-lg font-bold text-white mb-1">Catch the Hearts!</h4>
+                        <p class="text-xs text-slate-300 max-w-xs mb-4">Hứng đủ 10 trái tim rơi xuống để xem món quà bí mật đầu tiên nhé.</p>
+                        <button onclick="startCatchGame()" class="px-5 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold rounded-full text-sm shadow-lg hover:scale-105 transition">
+                            ▶ Nhấn để chơi
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAME 2: MEMORY MATCH CARDS -->
+            <div class="bg-slate-900/90 border border-purple-500/20 rounded-2xl p-4 sm:p-6 shadow-xl backdrop-blur-sm">
+                <div class="flex flex-col sm:flex-row justify-between items-center mb-4 gap-2">
+                    <div>
+                        <h3 class="text-lg font-bold text-purple-300 flex items-center gap-2">
+                            <i class="fa-solid fa-brain"></i> Game 2: Lật Hình Ghi Nhớ
+                        </h3>
+                        <p class="text-xs text-slate-400">Tìm các cặp hình giống nhau (Cú pháp Dev + Trái Tim) để mở khóa Love Note!</p>
+                    </div>
+                    <button onclick="initMemoryGame()" class="px-4 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold transition shadow">
+                        Làm mới bàn chơi
+                    </button>
+                </div>
+
+                <!-- Memory Grid -->
+                <div id="memoryGrid" class="grid grid-cols-4 sm:grid-cols-4 gap-3 max-w-md mx-auto my-4">
+                    <!-- Cards injected by JS -->
+                </div>
+            </div>
+
+            <!-- GAME 3: SECRET DEV QUIZ -->
+            <div class="bg-slate-900/90 border border-rose-500/20 rounded-2xl p-4 sm:p-6 shadow-xl backdrop-blur-sm">
+                <div class="mb-4">
+                    <h3 class="text-lg font-bold text-rose-300 flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-question"></i> Game 3: Trắc Nghiệm Bí Mật Từ Dev Fresher
+                    </h3>
+                    <p class="text-xs text-slate-400">Trả lời vài câu hỏi nho nhỏ chuẩn gu lập trình viên nào!</p>
+                </div>
+
+                <div id="quizContainer" class="bg-slate-950 p-5 rounded-xl border border-slate-800 max-w-lg mx-auto">
+                    <div class="flex justify-between text-xs text-pink-400 font-code mb-2">
+                        <span>Question <span id="quizStep">1</span>/3</span>
+                        <span id="quizBadge">Fresher Quiz</span>
+                    </div>
+                    <h4 id="quizQuestion" class="text-base font-bold text-slate-200 mb-4">Câu hỏi sẽ xuất hiện ở đây?</h4>
+                    <div id="quizOptions" class="space-y-2">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 3: INTERACTIVE LETTER ================= -->
+        <section id="letterSection" class="pt-8">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-rose-300 to-purple-400">
+                    💌 Bức Thư Chúc Mừng Sinh Nhật
+                </h2>
+                <p class="text-slate-400 text-sm">Chạm vào phong bì dưới đây để mở thư tớ viết cho cậu nhé!</p>
+            </div>
+
+            <!-- Interactive Envelope Container -->
+            <div class="max-w-md mx-auto">
+                <div id="envelope" onclick="openEnvelope()" class="relative bg-rose-800 rounded-b-xl shadow-2xl cursor-pointer min-h-[220px] flex justify-center items-center p-4 border border-rose-600 transition-all duration-500 hover:scale-[1.02]">
+                    
+                    <!-- Envelope Flap (Top triangle) -->
+                    <div class="envelope-flap absolute top-0 left-0 right-0 h-28 bg-rose-700 rounded-t-lg shadow-md z-20 origin-top flex justify-center items-start pt-2 border-b border-rose-900/40">
+                        <div class="w-8 h-8 rounded-full bg-pink-500 flex justify-center items-center text-white shadow-lg">
+                            <i class="fa-solid fa-heart text-sm"></i>
+                        </div>
+                    </div>
+
+                    <!-- Inner Letter (Sliding Up when opened) -->
+                    <div id="letterPaper" class="absolute inset-x-4 top-4 bottom-4 bg-amber-50 rounded-lg p-6 text-slate-800 shadow-inner z-10 opacity-0 transform translate-y-6 transition-all duration-700 ease-out overflow-y-auto max-h-[400px]">
+                        <div class="text-center border-b border-amber-200 pb-3 mb-4">
+                            <h3 class="font-handwriting text-3xl font-bold text-pink-600">Gửi Crush của tớ! 💕</h3>
+                            <p class="text-[11px] text-slate-500 font-code">Release Version: 1.0.2 - Belated Birthday Edition</p>
+                        </div>
+                        
+                        <div class="space-y-3 text-xs sm:text-sm leading-relaxed font-sans text-slate-700">
+                            <p><strong>Chào cậu,</strong></p>
+                            <p>Hôm qua là ngày sinh nhật cậu, tớ biết là lời chúc này tới muộn mất 1 ngày... Nhưng người ta bảo <em>"Better late than never"</em> đúng không nè? 😄</p>
+                            <p>Là một <strong>Dev Fresher</strong>, thời gian này tớ còn bận rộn làm quen với bug, sprint và đủ thứ code rắc rối. Nhưng dù code có lằng nhằng đến đâu thì tớ vẫn dành trọn cả buổi tối hôm qua để viết nên trang web nhỏ này tặng riêng cậu đấy!</p>
+                            <p>Chúc cậu tuổi mới luôn xinh đẹp, rạng rỡ, gặp thật nhiều may mắn và luôn mỉm cười thật tươi. Hi vọng năm nay cậu sẽ có thêm thật nhiều niềm vui mới, và nếu được... hi vọng tớ sẽ có một "slot" nho nhỏ trong hành trình sắp tới của cậu! 😉</p>
+                            <p class="pt-2 text-right font-semibold text-pink-600 font-handwriting text-xl">
+                                ~ From a Dev Fresher with ❤️ ~
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Front Envelope Cover (Click Notice) -->
+                    <div id="envelopeCover" class="z-30 text-center text-rose-100 space-y-1">
+                        <i class="fa-solid fa-envelope-open-text text-4xl text-pink-300 animate-bounce"></i>
+                        <p class="font-bold text-sm">Nhấn để mở thư bí mật ✉️</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-500 relative z-10">
+        <p>Crafted with <i class="fa-solid fa-heart text-pink-500"></i> & TailwindCSS by a Fresher Developer.</p>
+        <p class="mt-1 font-code text-[10px]">Console.log("Happy Birthday once again!");</p>
+    </footer>
+
+    <!-- Secret Game Reward Modal -->
+    <div id="rewardModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex justify-center items-center p-4 hidden">
+        <div class="bg-slate-900 border border-pink-500/40 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl relative animate-in fade-in zoom-in duration-300">
+            <button onclick="closeModal()" class="absolute top-3 right-3 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="w-16 h-16 rounded-full bg-pink-500/20 border border-pink-500/50 flex justify-center items-center mx-auto mb-4 text-pink-400 text-3xl">
+                <i id="modalIcon" class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 id="modalTitle" class="text-xl font-bold text-white mb-2">Chúc mừng!</h3>
+            <p id="modalMessage" class="text-sm text-slate-300 mb-6">Bạn đã mở khóa phần thưởng bí mật.</p>
+            <button onclick="closeModal()" class="w-full py-2.5 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold rounded-xl text-sm shadow-md hover:opacity-90 transition">
+                Tuyệt vời! ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        /* ----------------------------------------------------
+         * AUDIO SYNTHESIZER (Web Audio API - No external files)
+         * ---------------------------------------------------- */
+        let audioCtx = null;
+        let isAudioMuted = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (isAudioMuted || !audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'pop') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.1);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else if (type === 'win') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } else if (type === 'candle') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(150, now + 0.2);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                }
+            } catch (e) {
+                console.log('Audio playback error:', e);
+            }
+        }
+
+        function toggleAudio() {
+            initAudio();
+            isAudioMuted = !isAudioMuted;
+            const icon = document.getElementById('soundIcon');
+            const text = document.getElementById('soundText');
+
+            if (isAudioMuted) {
+                icon.className = 'fa-solid fa-volume-xmark';
+                text.innerText = 'Âm thanh: Off';
+            } else {
+                icon.className = 'fa-solid fa-volume-high text-pink-400';
+                text.innerText = 'Âm thanh: On';
+                playSound('pop');
+            }
+        }
+
+        /* ----------------------------------------------------
+         * BACKGROUND CANVAS & CONFETTI FX
+         * ---------------------------------------------------- */
+        const bgCanvas = document.getElementById('bgCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+
+        let width, height;
+        let stars = [];
+        let confettiParticles = [];
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            bgCanvas.width = width;
+            bgCanvas.height = height;
+            confettiCanvas.width = width;
+            confettiCanvas.height = height;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Create Stars
+        for (let i = 0; i < 50; i++) {
+            stars.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 1.5 + 0.5,
+                alpha: Math.random(),
+                speed: Math.random() * 0.02 + 0.005
+            });
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, width, height);
+            stars.forEach(star => {
+                star.alpha += star.speed;
+                if (star.alpha > 1 || star.alpha < 0) star.speed = -star.speed;
+                bgCtx.beginPath();
+                bgCtx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                bgCtx.fillStyle = `rgba(255, 182, 193, ${Math.abs(star.alpha)})`;
+                bgCtx.fill();
+            });
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
+
+        // Confetti Burst Trigger
+        function triggerConfetti() {
+            playSound('win');
+            const colors = ['#ff758c', '#ff7eb3', '#7b2cbf', '#ffbd59', '#38bdf8', '#4ade80'];
+            for (let i = 0; i < 90; i++) {
+                confettiParticles.push({
+                    x: width / 2,
+                    y: height / 2 - 50,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: (Math.random() - 0.7) * 14,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 8 + 4,
+                    rotation: Math.random() * 360,
+                    rSpeed: (Math.random() - 0.5) * 10
+                });
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, width, height);
+            confettiParticles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.25; // Gravity
+                p.rotation += p.rSpeed;
+
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rotation * Math.PI) / 180);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                confettiCtx.restore();
+
+                if (p.y > height) confettiParticles.splice(index, 1);
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+
+        /* ----------------------------------------------------
+         * HERO CANDLE INTERACTION
+         * ---------------------------------------------------- */
+        let candlesLit = true;
+        function toggleCandles() {
+            candlesLit = !candlesLit;
+            const container = document.getElementById('flamesContainer');
+            const instruction = document.getElementById('cakeInstruction');
+
+            if (candlesLit) {
+                container.classList.remove('opacity-0');
+                instruction.innerHTML = '💡 Click vào bánh để <span class="text-pink-400 font-bold">Thổi Nến</span> nè!';
+                playSound('pop');
+            } else {
+                container.classList.add('opacity-0');
+                instruction.innerHTML = '✨ Nến đã thổi! Ước một điều ước thật đẹp nha! (Click để thắp lại)';
+                playSound('candle');
+                triggerConfetti();
+            }
+        }
+
+        /* ----------------------------------------------------
+         * GAME 1: CATCH THE HEARTS (Canvas Arcade)
+         * ---------------------------------------------------- */
+        const catchCanvas = document.getElementById('catchCanvas');
+        const catchCtx = catchCanvas.getContext('2d');
+        let catchScore = 0;
+        let catchGameRunning = false;
+        let basket = { x: 260, y: 280, width: 80, height: 20 };
+        let items = [];
+        let catchAnimId = null;
+
+        function startCatchGame() {
+            document.getElementById('catchOverlay').classList.add('hidden');
+            catchScore = 0;
+            document.getElementById('catchScore').innerText = catchScore;
+            items = [];
+            catchGameRunning = true;
+            basket.x = catchCanvas.width / 2 - basket.width / 2;
+
+            if (catchAnimId) cancelAnimationFrame(catchAnimId);
+            gameLoopCatch();
+        }
+
+        // Controls
+        window.addEventListener('keydown', (e) => {
+            if (!catchGameRunning) return;
+            if (e.key === 'ArrowLeft' && basket.x > 0) basket.x -= 25;
+            if (e.key === 'ArrowRight' && basket.x < catchCanvas.width - basket.width) basket.x += 25;
+        });
+
+        // Touch Control for Mobile Canvas
+        catchCanvas.addEventListener('touchmove', (e) => {
+            if (!catchGameRunning) return;
+            const rect = catchCanvas.getBoundingClientRect();
+            const touchX = e.touches[0].clientX - rect.left;
+            const scaleX = catchCanvas.width / rect.width;
+            basket.x = touchX * scaleX - basket.width / 2;
+            if (basket.x < 0) basket.x = 0;
+            if (basket.x > catchCanvas.width - basket.width) basket.x = catchCanvas.width - basket.width;
+        });
+
+        function gameLoopCatch() {
+            if (!catchGameRunning) return;
+
+            catchCtx.clearRect(0, 0, catchCanvas.width, catchCanvas.height);
+
+            // Draw Basket
+            catchCtx.fillStyle = '#ff758c';
+            catchCtx.beginPath();
+            catchCtx.roundRect(basket.x, basket.y, basket.width, basket.height, 10);
+            catchCtx.fill();
+            catchCtx.fillStyle = '#ffffff';
+            catchCtx.font = '12px Nunito';
+            catchCtx.fillText('🧺 GIỎ DEV', basket.x + 12, basket.y + 14);
+
+            // Spawn Items
+            if (Math.random() < 0.04) {
+                items.push({
+                    x: Math.random() * (catchCanvas.width - 20) + 10,
+                    y: 0,
+                    speed: Math.random() * 2 + 2,
+                    symbol: Math.random() > 0.3 ? '💖' : '🎁'
+                });
+            }
+
+            // Update & Draw Items
+            items.forEach((item, index) => {
+                item.y += item.speed;
+
+                catchCtx.font = '20px sans-serif';
+                catchCtx.fillText(item.symbol, item.x, item.y);
+
+                // Collision Detection
+                if (
+                    item.y >= basket.y - 10 &&
+                    item.y <= basket.y + basket.height &&
+                    item.x >= basket.x - 10 &&
+                    item.x <= basket.x + basket.width
+                ) {
+                    playSound('pop');
+                    catchScore++;
+                    document.getElementById('catchScore').innerText = catchScore;
+                    items.splice(index, 1);
+
+                    if (catchScore >= 10) {
+                        catchGameRunning = false;
+                        triggerConfetti();
+                        showModal('🏆 Đã Hoàn Thành Game 1!', 'Cậu đã hứng trọn 10 trái tim! Thông điệp: "Tớ luôn sẵn sàng bắt lấy mọi khoảnh khắc đáng yêu của cậu!"');
+                    }
+                }
+
+                // Missed items
+                if (item.y > catchCanvas.height) {
+                    items.splice(index, 1);
+                }
+            });
+
+            catchAnimId = requestAnimationFrame(gameLoopCatch);
+        }
+
+        /* ----------------------------------------------------
+         * GAME 2: MEMORY MATCHING CARDS
+         * ---------------------------------------------------- */
+        const memoryIcons = ['💻', '💖', '🎂', '🚀', '☕', '🎁'];
+        let memoryDeck = [...memoryIcons, ...memoryIcons];
+        let flippedCards = [];
+        let matchedCount = 0;
+
+        function initMemoryGame() {
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            flippedCards = [];
+            matchedCount = 0;
+
+            // Shuffle
+            memoryDeck.sort(() => Math.random() - 0.5);
+
+            memoryDeck.forEach((icon, idx) => {
+                const card = document.createElement('div');
+                card.className = 'w-16 h-16 sm:w-20 sm:h-20 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl flex justify-center items-center text-2xl cursor-pointer transition-all duration-300 transform select-none';
+                card.dataset.icon = icon;
+                card.dataset.index = idx;
+                card.innerHTML = '<i class="fa-solid fa-code text-slate-500 text-base"></i>';
+                card.onclick = () => flipCard(card);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (flippedCards.length >= 2 || card.classList.contains('matched') || flippedCards.includes(card)) return;
+
+            playSound('pop');
+            card.innerHTML = card.dataset.icon;
+            card.classList.add('bg-pink-950', 'border-pink-500', 'rotate-y-180');
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                const [c1, c2] = flippedCards;
+                if (c1.dataset.icon === c2.dataset.icon) {
+                    c1.classList.add('matched', 'opacity-60');
+                    c2.classList.add('matched', 'opacity-60');
+                    flippedCards = [];
+                    matchedCount += 2;
+
+                    if (matchedCount === memoryDeck.length) {
+                        setTimeout(() => {
+                            triggerConfetti();
+                            showModal('🧩 Trí Nhớ Tuyệt Vời!', 'Cậu đã ghép đúng toàn bộ biểu tượng! Tớ chúc trí nhớ cậu luôn minh mẫn, còn tim tớ thì luôn nhớ cậu!');
+                        }, 300);
+                    }
+                } else {
+                    setTimeout(() => {
+                        c1.innerHTML = '<i class="fa-solid fa-code text-slate-500 text-base"></i>';
+                        c2.innerHTML = '<i class="fa-solid fa-code text-slate-500 text-base"></i>';
+                        c1.classList.remove('bg-pink-950', 'border-pink-500');
+                        c2.classList.remove('bg-pink-950', 'border-pink-500');
+                        flippedCards = [];
+                    }, 800);
+                }
+            }
+        }
+        initMemoryGame();
+
+        /* ----------------------------------------------------
+         * GAME 3: SECRET DEV QUIZ
+         * ---------------------------------------------------- */
+        const quizData = [
+            {
+                q: "1. Nếu tình cảm tớ dành cho cậu là một dòng code, nó sẽ như thế nào?",
+                options: [
+                    "while(true) { love++; } // Không bao giờ dừng",
+                    "try { love() } catch { retry() }",
+                    "Cả 2 phương án trên đều chuẩn 100%"
+                ],
+                correct: 2
+            },
+            {
+                q: "2. Khi Fresher Dev chúc sinh nhật muộn 1 ngày thì phải làm sao?",
+                options: [
+                    "Bắt Dev dẫn đi ăn bù trà sữa 🧋",
+                    "Tha lỗi vì trang web này quá đáng yêu 🥺",
+                    "Cả 2 luôn cho rực rỡ!"
+                ],
+                correct: 2
+            },
+            {
+                q: "3. Lời ước tốt nhất cho tuổi mới của cậu là gì?",
+                options: [
+                    "Xinh đẹp hơn, nhiều tiền hơn",
+                    "Vui vẻ mỗi ngày, không bị stress",
+                    "Tất cả điều trên + Có tớ ủng hộ cậu!"
+                ],
+                correct: 2
+            }
+        ];
+
+        let currentQuizIndex = 0;
+
+        function loadQuizStep() {
+            const current = quizData[currentQuizIndex];
+            document.getElementById('quizStep').innerText = currentQuizIndex + 1;
+            document.getElementById('quizQuestion').innerText = current.q;
+            
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+
+            current.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3 rounded-lg bg-slate-900 hover:bg-pink-950/40 border border-slate-800 hover:border-pink-500/50 text-xs sm:text-sm text-slate-300 transition flex items-center justify-between group';
+                btn.innerHTML = `<span>${opt}</span> <i class="fa-solid fa-chevron-right opacity-0 group-hover:opacity-100 text-pink-400 transition"></i>`;
+                btn.onclick = () => answerQuiz(idx);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function answerQuiz(optionIdx) {
+            playSound('pop');
+            if (currentQuizIndex < quizData.length - 1) {
+                currentQuizIndex++;
+                loadQuizStep();
+            } else {
+                triggerConfetti();
+                showModal('🎯 Đáp án hoàn hảo!', 'Cậu đã vượt qua bài Quiz của Dev Fresher! Cảm ơn cậu vì đã kiên nhẫn trả lời hết nhé 💖');
+            }
+        }
+        loadQuizStep();
+
+        /* ----------------------------------------------------
+         * ENVELOPE OPENING & MODAL UTILS
+         * ---------------------------------------------------- */
+        let envelopeOpened = false;
+
+        function openEnvelope() {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+
+            const envelope = document.getElementById('envelope');
+            const letter = document.getElementById('letterPaper');
+            const cover = document.getElementById('envelopeCover');
+
+            playSound('win');
+            envelope.classList.add('envelope-open');
+            cover.classList.add('opacity-0');
+
+            setTimeout(() => {
+                letter.classList.remove('opacity-0', 'translate-y-6');
+                letter.classList.add('opacity-100', 'translate-y-0');
+                triggerConfetti();
+            }, 400);
+        }
+
+        function showModal(title, message) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            document.getElementById('rewardModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modalModal') ? document.getElementById('modalModal').classList.add('hidden') : null;
+            document.getElementById('rewardModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
